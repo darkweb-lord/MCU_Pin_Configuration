@@ -1,73 +1,123 @@
-# PIC32 32-Bit Microcontroller Family Taxonomy
+# Microchip PIC32 Microcontroller Family Tree
 
-The **PIC32** family of 32-bit microcontrollers is organized hierarchically by processing core architecture, specialized performance tiers, and targeted peripheral sets.
+Microchip’s **PIC32** portfolio is divided into two main architectural branches: **PIC32M** (MIPS32®-based MCUs) and **PIC32C** (Arm® Cortex®-based MCUs).
 
----
-
-## 1. Tier 1: Core Generation (Architecture & Performance)
-The family is broadly split into two distinct processor architectures depending on the execution speeds and processing bandwidth required.
-
-*   **MIPS32 Architecture Cores:** The traditional foundational core of the PIC32 family. Employs MIPS M4K, microAptiv, or M5150 instruction set execution engines ranging from 40 MHz to 252 MHz.
-*   **Arm Cortex-M7 Core (PIC32CX):** The latest high-performance tier integrating Arm architecture into the PIC32 ecosystem for advanced ecosystem compatibility, scaling up to 600 MHz.
-
----
-
-## 2. Tier 2: Sub-Family Category (Performance & Feature Set)
-Within the architectural tiers, the PIC32 line is segmented into distinct product sub-families targeted at specific application scales.
-
-### PIC32MM Series (Entry Level & Low Power)
-*   **Target:** Low-cost, battery-operated devices transitioning from 8-bit or 16-bit systems.
-*   **Core:** MIPS microAptiv UC core running up to 25 MHz.
-*   **Key Features:** eXtreme Low Power (XLP) modes, Configurable Logic Cells (CLC), and nanoAmp sleep currents.
-
-### PIC32MX Series (Mid-Range & Connectivity)
-*   **Target:** Audio processing, graphics displays, and standard communication routing.
-*   **Core:** MIPS M4K or microAptiv cores scaling from 40 MHz to 120 MHz.
-*   **Key Features:** Dedicated I2S audio interfaces, Full-Speed USB 2.0, hardware crypto engines, and integrated CAN controllers.
-
-### PIC32MZ Series (High Performance & Advanced Graphics)
-*   **Target:** High-end industrial automation, secure internet-of-things (IoT) gateways, and rich graphical user interfaces (GUIs).
-*   **Core:** MIPS microAptiv EF or M5150 cores scaling from 200 MHz to 252 MHz.
-*   **Key Features:** Integrated Floating Point Unit (FPU), High-Speed USB, Dual-panel flash for live updates, hardware Crypto acceleration engines, and 10/100 Ethernet MAC.
-
-### PIC32CX Series (Ultimate Performance & Security)
-*   **Target:** High-performance commercial, secure aerospace, automotive gateway, and industrial computing systems.
-*   **Core:** Arm Cortex-M7 core scaling up to 300 MHz – 600 MHz.
-*   **Key Features:** Hardware Security Module (HSM), CAN FD support, multi-port Gigabit/Fast Ethernet, and high-speed external memory interfaces (DDR2/SDRAM).
-
----
-
-## 3. Tier 3: Peripheral & Integration Levels
-The lowest layer of the taxonomy maps parts by their specific hardware variants, memory size, and pin density.
-
-### Suffix Identifiers (Application Modifiers)
-*   **EC / EF (Embedded Connectivity / Floating Point):** Premium MZ variants equipped with hardware Floating Point Units and high-speed data pipelines.
-*   **DA (Dashboard / Graphics):** Specialized variants integrating dedicated on-chip Graphics Processing Units (GPUs) and internal DDR2 RAM to drive high-resolution displays.
-*   **SG / SX (Secure Gateways):** Advanced variants featuring robust immutable boot protection and tamper-detection mechanisms.
-
-### Physical Footprint & Memory Density
-*   **Flash Envelope:** Scaled from ultra-compact configurations (16 KB in PIC32MM) up to high-capacity storage tiers (2 MB to 4 MB in PIC32MZ/CX lines).
-*   **Pin Form Factor:** Ranges from small-scale integration footprints (20-pin QFN) up to dense connectivity matrices (144-pin TQFP or 288-pin BGA packages).
-
----
-
-## 4. Visual Taxonomy Summary
+## Family Hierarchy
 
 ```text
-[PIC32 32-Bit Family]
-   │
-   ├─── PIC32MM (Up to 25 MHz, Entry-Level / XLP Low Power)
-   │     └─── GPM / GPL Series ── (Basic Digital Logic & Battery Nodes)
-   │
-   ├─── PIC32MX (40 to 120 MHz, Balanced Connectivity)
-   │     ├─── MX1xx / MX2xx ───── (Low-cost, USB, Audio Interfacing)
-   │     └─── MX5xx / MX7xx ────── (CAN 2.0b, 10/100 Ethernet MAC)
-   │
-   ├─── PIC32MZ (200 to 252 MHz, Embedded Powerhouse)
-   │     ├─── MZ-EC / MZ-EF ───── (Hardware FPU, Crypto Engine, High-Speed USB)
-   │     └─── MZ-DA Series ────── (Integrated GPU & Stacked DDR2 RAM)
-   │
-   └─── PIC32CX (300 to 600 MHz, Ultimate Performance)
-         ├─── CX-SG / CX-SX ───── (Arm Cortex-M7 Core, Hardware HSM, CAN FD)
-         └─── CX-BZ Series ────── (Integrated Wireless: Bluetooth / Zigbee)
+Microchip PIC32 (32-Bit MCUs)
+│
+├── 1. PIC32M Family (MIPS32® Core Architecture)
+│   ├── PIC32MM (MIPS32 microAptiv™ UC @ 25 MHz — eXtreme Low Power / Low Cost)
+│   │   ├── PIC32MM GPL (Ultra-low power, 20–40 pins, Core Independent Peripherals)
+│   │   └── PIC32MM GPM (Adds USB 2.0 OTG, up to 256 KB Flash, 28–64 pins)
+│   │
+│   ├── PIC32MX (MIPS32 M4K® @ 40–120 MHz — General Purpose & Connectivity)
+│   │   ├── PIC32MX1xx / MX2xx (Entry general purpose; MX2 adds USB 2.0 OTG)
+│   │   ├── PIC32MX3xx / MX4xx (Mid-range general purpose; MX4 adds USB 2.0 OTG)
+│   │   └── PIC32MX5xx / MX6xx / MX7xx (USB on all; MX5 adds CAN 2.0B, MX6 adds Ethernet, MX7 adds both)
+│   │
+│   ├── PIC32MK (MIPS32 microAptiv™ @ 120 MHz + FPU — Motor Control & Rich Analog)
+│   │   ├── PIC32MK GP / GPG / GPK (General purpose; CAN-FD on GPG/GPK, CAN 2.0 on older GPD/GPE; no USB on GPG)
+│   │   └── PIC32MK MC / MCJ / MCM / MCA (Motor control PWM, QEI; CAN-FD on MCJ/MCM, CAN 2.0 on older MCF)
+│   │
+│   └── PIC32MZ (MIPS32 microAptiv™ / M-Class @ 200–252 MHz + FPU — High Performance)
+│       ├── PIC32MZ EF (Embedded Connectivity with FPU: Ethernet, HS-USB, CAN, SQI, EBI)
+│       ├── PIC32MZ DA (Graphics & GUI: 2D GPU, 3-layer display controller, integrated DDR2)
+│       └── PIC32MZ W1 (Wireless SoC: Integrated Wi-Fi® + MCU for IoT)
+│
+└── 2. PIC32C Family (Arm® Cortex® Core Architecture)
+    ├── PIC32CM (Arm Cortex-M0+ / M23 @ 24–72 MHz — Entry-Level & 5V Robust)
+    │   ├── PIC32CM MC (Cortex-M0+, 5V operation, motor control & industrial)
+    │   ├── PIC32CM JH / GV / PL (Cortex-M0+, touch PTC; JH & PL are 5V, GV is 1.62–3.63V)
+    │   └── PIC32CM LE / LS / GC / SG (Cortex-M23; GC/SG to 72 MHz; TrustZone® on LS & SG)
+    │
+    ├── PIC32CK (Arm Cortex-M33 @ 120 MHz — Mid-Range Secure Connectivity)
+    │   ├── PIC32CK GC (General purpose: Ethernet, USB, CAN-FD; no HSM)
+    │   └── PIC32CK SG (Security General with integrated Hardware Security Module / HSM)
+    │
+    ├── PIC32CX (Arm Cortex-M4F @ 64–200 MHz — Wireless, Security & Smart Metering)
+    │   ├── PIC32CX SG41 / SG60 / SG61 (120 MHz, Ethernet, CAN-FD, QSPI, SDHC; HSM on SG60/SG61 only)
+    │   ├── PIC32CX BZ2 / BZ3 / BZ6 (64 MHz BZ2/BZ3, 128 MHz BZ6; Multiprotocol Wireless: BLE, Zigbee, Thread, Matter)
+    │   └── PIC32CX MT (200 MHz Single/Dual-Core, Smart Energy Metering & Metrology AFE)
+    │
+    └── PIC32CZ (Arm Cortex-M7 @ 300 MHz + Double-Precision FPU — Flagship High Performance)
+        ├── PIC32CZ CA70 / MC70 (300 MHz, up to 2 MB Flash, Ethernet, CAN-FD, QSPI, SDIO, EBI)
+        └── PIC32CZ CA80 / CA90 (300 MHz, up to 8 MB Flash, 1 MB SRAM, Gigabit/100M Ethernet; HSM on CA90 only)
 ```
+
+## Naming Convention Quick Guide
+
+* **First 6 characters (`PIC32M` vs. `PIC32C`):**
+  * `M` = **MIPS32** core architecture
+  * `C` = **Arm Cortex** core architecture
+* **7th character (Performance Tier / Core):**
+  * **In `PIC32M`:** `M` (Micro/Low-power), `X` (eXtended/Mainstream), `K` (Motor Control/Analog), `Z` (Flagship/High-speed)
+  * **In `PIC32C`:** `M` (Cortex-M0+/M23), `K` (Cortex-M33), `X` (Cortex-M4F), `Z` (Cortex-M7)
+
+## Family Comparison
+
+| Family | Core | Max clock | FPU | CAN | Ethernet |
+|---|---|---|---|---|---|
+| PIC32MM | MIPS32 microAptiv UC | 25 MHz | No | No | No |
+| PIC32MX | MIPS32 M4K | 120 MHz | No | CAN 2.0B (selected) | Selected |
+| PIC32MK | MIPS32 microAptiv | 120 MHz | Yes | CAN 2.0B / CAN-FD (selected) | No |
+| PIC32MZ | MIPS32 microAptiv / M-Class | 252 MHz | EF, DA, W1 | CAN 2.0B (selected); CAN-FD on W1 | Yes |
+| PIC32CM | Cortex-M0+ / M23 | 72 MHz | No | CAN-FD (selected) | No |
+| PIC32CK | Cortex-M33 | 120 MHz | Single precision | CAN-FD | 10/100 |
+| PIC32CX | Cortex-M4F | 200 MHz | Single precision | CAN-FD (selected) | Selected |
+| PIC32CZ | Cortex-M7 | 300 MHz | Double precision | CAN-FD | Yes |
+
+"Selected" means only some parts in the family have it.
+
+## Choosing a Family
+
+| Need | Start with |
+|---|---|
+| Battery powered, low cost | PIC32MM |
+| 5 V, electrically noisy environment | PIC32CM MC / JH / PL |
+| Motor control with on-chip op-amps | PIC32MK |
+| CAN and Ethernet gateway | PIC32MX7, PIC32MZ EF (EFF/EFH/EFK/EFM), PIC32CK, PIC32CZ |
+| Display and GUI | PIC32MZ DA |
+| Wi-Fi | PIC32MZ W1 |
+| Bluetooth LE, Zigbee, Thread | PIC32CX BZ |
+| Hardware security module | PIC32CK SG, PIC32CX SG60/SG61, PIC32CZ CA90 |
+| Smart energy metering | PIC32CX MT |
+
+## Reading a Part Number
+
+**PIC32MZ2048EFM064**
+
+| Field | Meaning |
+|---|---|
+| `MZ` | Family |
+| `2048` | 2048 KB Flash |
+| `EF` | Embedded Connectivity with FPU |
+| `M` | With CAN and crypto engine |
+| `064` | 64 pins |
+
+[Pin map for this part](<PIC32MZ/MZ-EC%20%20%26%20MZ-EF/PIC32MZ2048EFM064_PinMap.html>)
+
+**PIC32MX795F512L**
+
+| Field | Meaning |
+|---|---|
+| `MX` | Family |
+| `795` | Device group (MX7: USB, CAN, Ethernet) |
+| `F512` | 512 KB Flash |
+| `L` | 100 pins (`H` = 64 pins) |
+
+## Development Tools
+
+* **IDE:** MPLAB X IDE, or MPLAB extensions for VS Code
+* **Compiler:** MPLAB XC32 (covers both PIC32M and PIC32C)
+* **Code configuration:** MPLAB Code Configurator (MCC) and MPLAB Harmony v3
+* **Programmer / debugger:** MPLAB PICkit 5 or ICD 5
+
+## Before Selecting a Part
+
+1. Confirm peripherals, Flash, RAM and package in the device datasheet.
+2. Read the silicon errata for your revision.
+3. Check supply voltage and temperature grade.
+4. Verify pin multiplexing so the peripherals you need are available together.
+
