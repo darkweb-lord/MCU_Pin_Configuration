@@ -2,21 +2,21 @@
 
 Pin mapping tools and reference notes for STM32 and PIC microcontrollers.
 
-## Pin Mapping Tools
+## Pin mapping tools
 
-- [STM32H742 / H743 / H750 / H753](https://darkweb-lord.github.io/MCU_Pin_Configuration/STM32/Pin%20Configuration/STM32H743_Family_PinMap.html)
-- [PIC32MZ2048EFM064](https://darkweb-lord.github.io/MCU_Pin_Configuration/PIC/PIC32%2032-Bit%20Family/PIC32MZ/MZ-EC%20%20%26%20MZ-EF/PIC32MZ2048EFM064_PinMap.html)
-- [PIC24FV32KA304](https://darkweb-lord.github.io/MCU_Pin_Configuration/PIC/PIC24%2016-Bit%20Family/PIC24F/KA%20%26%20KM/PIC24FV32KA304_PinMap.html)
+- [STM32H742, STM32H743, STM32H750 and STM32H753](https://darkweb-lord.github.io/MCU_Pin_Configuration/stm32/h7/stm32h7-pinmap.html)
+- [PIC32MZ2048EFM064](https://darkweb-lord.github.io/MCU_Pin_Configuration/pic32/pic32mz/pic32mz2048efm064-pinmap.html)
+- [PIC24FV32KA304](https://darkweb-lord.github.io/MCU_Pin_Configuration/pic24/pic24fv/pic24fv32ka304-family-pinmap.html)
 
-## References
+## Reference notes
 
-- [PIC32 family taxonomy](PIC/PIC32%2032-Bit%20Family/PIC32_Family_Taxonomy.md)
-- [PIC24 family taxonomy](PIC/PIC24%2016-Bit%20Family/PIC24_Family_Taxonomy.md)
-- [PIC24FV32KA304 notes](PIC/PIC24%2016-Bit%20Family/PIC24F/KA%20%26%20KM/PIC24FV32KA304_Pinout.md)
-- [STM32 Cortex-M family](STM32/Cortex-M%20MCUs/STM32_Cortex-M_Family_Reference.md)
-- [STM32H7 subfamilies](STM32/Cortex-M%20MCUs/STM32H7_Subfamilies.md)
-- [STM32 MPU family](STM32/Cortex-A%20%26%20Cortex-M%20MPUs/STM32_MPU_Family_Reference.md)
-- [Arm architecture overview](Arm_Architecture_Overview.md)
-- [Communication protocol tree](Communication_Protocol_Tree.md)
+- [Arm architecture overview](docs/arm-architecture-overview.md)
+- [Communication protocol tree](docs/communication-protocol-tree.md)
+- [STM32 Cortex-M family reference](stm32/cortex-m-family-reference.md)
+- [STM32 Cortex-A and Cortex-M MPU family reference](stm32/mpu-family-reference.md)
+- [STM32H7 subfamilies](stm32/h7/h7-subfamilies.md)
+- [PIC32 family taxonomy](pic32/family-taxonomy.md)
+- [PIC24 family taxonomy](pic24/family-taxonomy.md)
+- [PIC24FV32KA304 pinout notes](pic24/pic24fv/pic24fv32ka304-pinout.md)
 
 > Always confirm pin assignments against the device datasheet before designing hardware.

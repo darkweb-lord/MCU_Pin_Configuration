@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-page="pic32" lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PIC32MZ2048EFM064 — Pin Mapping Tool</title>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>PIC32MZ2048EFM064 Pin Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#070b14;--bg2:#0c111e;--bg3:#101624;--card:#0f1520;
@@ -12,7 +12,7 @@
   --accent:#00d4ff;--green:#10b981;--red:#ef4444;--orange:#f97316;
   --purple:#a855f7;--yellow:#f59e0b;--pink:#ec4899;--teal:#14b8a6;
   --txt:#e2e8f0;--txt2:#94a3b8;--txt3:#475569;
-  --mono:'JetBrains Mono',monospace;--ui:'Syne',sans-serif;
+  --mono:'JetBrains Mono',monospace;--ui:'Inter',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -205,6 +205,7 @@ select.fn-sel:focus{border-color:var(--accent)}
 ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
 @media(max-width:860px){.hero{padding:16px 20px}.panel{padding:18px 20px}.nav{padding:0 12px}.sel-layout{grid-template-columns:1fr}.stat-row{grid-template-columns:repeat(3,1fr)}}
 </style>
+<link rel="stylesheet" href="../../assets/mcu-pages.css">
 </head>
 <body>
 
@@ -238,16 +239,16 @@ select.fn-sel:focus{border-color:var(--accent)}
 
 <!-- NAV -->
 <div class="nav" id="mainNav">
-  <div class="nav-tab active" data-panel="pinmap">📌 Pin Map</div>
-  <div class="nav-tab" data-panel="chip">🔲 Chip Diagram</div>
-  <div class="nav-tab" data-panel="pps">🔀 PPS Remap</div>
-  <div class="nav-tab" data-panel="memory">💾 Memory</div>
-  <div class="nav-tab" data-panel="selector">⚙️ Pin Selector</div>
+  <div class="nav-tab active" data-panel="pinmap">Pin Table</div>
+  <div class="nav-tab" data-panel="chip">Package Diagram</div>
+  <div class="nav-tab" data-panel="selector">Selection</div>
+  <div class="nav-tab" data-panel="pps">PPS Remap</div>
+  <div class="nav-tab" data-panel="memory">Memory</div>
 </div>
 
 <!-- ══════════════ PINMAP ══════════════ -->
 <div id="panel-pinmap" class="panel active">
-  <div class="sh"><h2>📌 Complete Pin Reference — 64-Pin Package</h2>
+  <div class="sh"><h2>Complete Pin Reference — 64-Pin Package</h2>
     <p>Source: DS60001320F Table 2 — verified against PIC32MZ2048EFM064. EFM = EFH + Hardware Crypto/RNG Engine.</p>
   </div>
   <div class="filter-bar" id="filterBar">
@@ -289,7 +290,7 @@ select.fn-sel:focus{border-color:var(--accent)}
 
 <!-- ══════════════ CHIP ══════════════ -->
 <div id="panel-chip" class="panel">
-  <div class="sh"><h2>🔲 64-Pin Package Diagram</h2>
+  <div class="sh"><h2>64-Pin Package Diagram</h2>
     <p>TQFP/QFN top view — colour-coded by primary peripheral function. Pins numbered counter-clockwise from Pin 1 (top-left).</p>
   </div>
   <div class="chip-wrap">
@@ -300,7 +301,7 @@ select.fn-sel:focus{border-color:var(--accent)}
 
 <!-- ══════════════ PPS ══════════════ -->
 <div id="panel-pps" class="panel">
-  <div class="sh"><h2>🔀 Peripheral Pin Select (PPS) Reference</h2>
+  <div class="sh"><h2>Peripheral Pin Select (PPS) Reference</h2>
     <p>PIC32MZ2048EFM064 has 34 remappable pins. CAN has NO fixed pins — entirely PPS assigned.</p>
   </div>
   <div class="info">
@@ -366,7 +367,7 @@ select.fn-sel:focus{border-color:var(--accent)}
 
 <!-- ══════════════ MEMORY ══════════════ -->
 <div id="panel-memory" class="panel">
-  <div class="sh"><h2>💾 Memory Architecture — PIC32MZ2048EFM064</h2>
+  <div class="sh"><h2>Memory Architecture — PIC32MZ2048EFM064</h2>
     <p>All addresses are virtual (KSEG0/KSEG1). Use KVA_TO_PA() for DMA/NVM physical addresses.</p>
   </div>
   <div class="mem-grid">
@@ -413,7 +414,7 @@ select.fn-sel:focus{border-color:var(--accent)}
 
 <!-- ══════════════ SELECTOR ══════════════ -->
 <div id="panel-selector" class="panel">
-  <div class="sh"><h2>⚙️ Interactive Pin Assignment + Excel Export</h2>
+  <div class="sh"><h2>Interactive Pin Assignment + Excel Export</h2>
     <p>Check pins, assign peripheral functions — export as .xlsx (Excel) or .csv for your schematic tool.</p>
   </div>
   <div class="sel-layout">
@@ -595,7 +596,7 @@ function renderTable(){
       '<td class="pf" style="font-size:0.62rem">'+p[2]+'</td>'+
       '<td class="pt">'+(p[3]!=='—'?'<span class="tag tPPS">'+p[3]+'</span>':'<span style="color:var(--txt3)">—</span>')+'</td>'+
       '<td>'+tagHtml(cats)+'</td>'+
-      '<td class="pt">'+(p[5]!=='—'?'<span style="color:#bef264">'+p[5]+'</span>':'<span style="color:var(--txt3)">—</span>')+'</td>'+
+      '<td class="pt">'+(p[5]!=='—'?'<span class="adc-ch">'+p[5]+'</span>':'<span style="color:var(--txt3)">—</span>')+'</td>'+
       '<td class="pt">'+(cats.includes('EXT')?'<span class="tag tEXT">Yes</span>':'<span style="color:var(--txt3)">—</span>')+'</td>'+
       '<td>'+(p[6]?'<span class="tag t5V">5V</span>':'<span style="color:var(--txt3)">3.3V</span>')+'</td>'+
       '<td class="pf" style="font-size:0.6rem;color:var(--txt3)">'+p[7]+'</td>';
@@ -620,7 +621,7 @@ function buildChip(){
 
   // Die
   var html='<rect x="'+(CX-CW/2)+'" y="'+(CY-CH/2)+'" width="'+CW+'" height="'+CH+'" rx="6" fill="#0f1520" stroke="#1e3048" stroke-width="1.5"/>';
-  html+='<text x="'+CX+'" y="'+(CY-28)+'" text-anchor="middle" font-family="Syne,sans-serif" font-size="12" font-weight="800" fill="#00d4ff">PIC32MZ</text>';
+  html+='<text x="'+CX+'" y="'+(CY-28)+'" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="800" fill="#00d4ff">PIC32MZ</text>';
   html+='<text x="'+CX+'" y="'+(CY-12)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#94a3b8">2048EFM064</text>';
   html+='<text x="'+CX+'" y="'+(CY+8)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#475569">64-Pin TQFP/QFN</div></text>';
   html+='<text x="'+CX+'" y="'+(CY+24)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="#475569">Crypto + RNG</text>';

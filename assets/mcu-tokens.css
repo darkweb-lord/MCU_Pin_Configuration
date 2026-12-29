@@ -1,0 +1,30 @@
+/* Shared fonts and colours for every MCU page. Change values here only. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap");
+:root{
+  color-scheme:light;
+  --mcu-font-ui:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mcu-font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --mcu-bg:#f5f4ef; --mcu-panel:#ffffff; --mcu-panel2:#f1f2ee; --mcu-line:#d9d8cf;
+  --mcu-ink:#1c2321; --mcu-muted:#55615c; --mcu-inverse:#1c2321; --mcu-inverse2:#2b3633;
+  --mcu-accent:#0d6b67; --mcu-accent-rgb:13,107,103; --mcu-on-accent:#ffffff;
+  --mcu-warn:#a2391c; --mcu-warn-bg:#fbe9e3; --mcu-ok:#17794a;
+  --mcu-tag-text:28%; --mcu-tag-bg:94%; --mcu-tag-line:74%;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --mcu-bg:#101412; --mcu-panel:#171d1a; --mcu-panel2:#1f2723; --mcu-line:#2c3532;
+    --mcu-ink:#e6ebe8; --mcu-muted:#9ba7a2; --mcu-inverse:#0b0f0e; --mcu-inverse2:#1f2723;
+    --mcu-accent:#5cc2bb; --mcu-accent-rgb:92,194,187; --mcu-on-accent:#06201e;
+    --mcu-warn:#f0907a; --mcu-warn-bg:#3a211b; --mcu-ok:#5fd39b;
+    --mcu-tag-text:84%; --mcu-tag-bg:18%; --mcu-tag-line:32%;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --mcu-bg:#101412; --mcu-panel:#171d1a; --mcu-panel2:#1f2723; --mcu-line:#2c3532;
+  --mcu-ink:#e6ebe8; --mcu-muted:#9ba7a2; --mcu-inverse:#0b0f0e; --mcu-inverse2:#1f2723;
+  --mcu-accent:#5cc2bb; --mcu-accent-rgb:92,194,187; --mcu-on-accent:#06201e;
+  --mcu-warn:#f0907a; --mcu-warn-bg:#3a211b; --mcu-ok:#5fd39b;
+  --mcu-tag-text:84%; --mcu-tag-bg:18%; --mcu-tag-line:32%;
+}

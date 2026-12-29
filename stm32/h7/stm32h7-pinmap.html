@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-page="stm32" lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>STM32H7 Pin Configuration Tool</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<title>STM32H7 Pin Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -24,9 +24,9 @@
   --ok:#17794a;--warn:#9a5b00;
   --onacc:#ffffff;
   --chip:#10233c;--chipbd:#1c3557;
-  --mono:'Roboto Mono',ui-monospace,Menlo,Consolas,monospace;
-  --sans:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --cond:'Barlow Condensed','Barlow',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --cond:'Inter','Inter',sans-serif;
   --tagL:32%;--tagS:60%;--tagA:.14;--tagB:.45;
 }
 @media (prefers-color-scheme: dark){
@@ -390,6 +390,7 @@ footer .bar{border-top:1px solid rgba(255,255,255,.12);padding:12px 28px;font-si
   .devtab{flex:1}
 }
 </style>
+<link rel="stylesheet" href="../../assets/mcu-pages.css">
 </head>
 <body>
 
@@ -402,7 +403,7 @@ footer .bar{border-top:1px solid rgba(255,255,255,.12);padding:12px 28px;font-si
 <header class="mast"><div class="in">
   <div class="brand">
     <div class="mark">H7</div>
-    <div class="nm">PIN MAPPER<span>MCU configuration utility</span></div>
+    <div class="nm">STM32H7 Pin Map<span>MCU configuration utility</span></div>
   </div>
   <div class="devtabs" id="devTabs" role="tablist" aria-label="Device"></div>
   <div class="split" id="saveSplit">
@@ -446,18 +447,18 @@ footer .bar{border-top:1px solid rgba(255,255,255,.12);padding:12px 28px;font-si
 </div></section>
 
 <nav class="snav"><div class="in">
-  <button class="stab active" data-panel="overview">Overview</button>
-  <button class="stab" data-panel="pinout">Pin Table</button>
+  <button class="stab active" data-panel="pinout">Pin Table</button>
   <button class="stab" data-panel="diagram">Package Diagram</button>
   <button class="stab" data-panel="select">Selection</button>
   <button class="stab" data-panel="export">Export</button>
+  <button class="stab" data-panel="overview">Overview</button>
   <span class="pkgnow">Package <b id="navPkg">LQFP144</b> · <b id="navPart">STM32H743ZIT6</b></span>
 </div></nav>
 
 <div class="wrap">
 
 <!-- OVERVIEW -->
-<section class="panel active" id="panel-overview">
+<section class="panel" id="panel-overview">
   <div class="shead"><span class="eyebrow">Device</span><h2 class="sec" id="ovTitle">STM32H743</h2>
     <p class="sub" id="ovSub"></p></div>
   <div class="spec" id="specGrid"></div>
@@ -475,7 +476,7 @@ footer .bar{border-top:1px solid rgba(255,255,255,.12);padding:12px 28px;font-si
 </section>
 
 <!-- PIN TABLE -->
-<section class="panel" id="panel-pinout">
+<section class="panel active" id="panel-pinout">
   <div class="shead"><span class="eyebrow">Reference</span><h2 class="sec">Pin table</h2>
     <p class="sub">Full pin/ball list for the selected device and package. The AF number is shown before each alternate function.</p></div>
   <label class="flabel">Filter by peripheral</label>
@@ -1712,7 +1713,7 @@ function themedSvg(){
   var svg = $("dgBox").querySelector("svg");
   if(!svg) return null;
   var dk = isDark(), c = svg.cloneNode(true);
-  var css = "text{font-family:'Roboto Mono',monospace}" +
+  var css = "text{font-family:'JetBrains Mono',monospace}" +
     ".pad{stroke:"+(dk?"#8fa2ba":"#5a6b80")+";stroke-width:1}" +
     ".pad.asg{stroke:"+(dk?"#ff4d5e":"#c8102e")+";stroke-width:2}" +
     ".pad.hl{stroke:"+(dk?"#ff4d5e":"#c8102e")+";stroke-width:2.2}" +
@@ -1720,7 +1721,7 @@ function themedSvg(){
     ".plab{fill:"+(dk?"#b3c3d6":"#44566e")+"}" +
     ".plab.asg{fill:"+(dk?"#ff4d5e":"#c8102e")+";font-weight:700}" +
     ".body{fill:"+(dk?"#1d3350":"#10233c")+";stroke:"+(dk?"#36557a":"#1c3557")+"}" +
-    ".bodytx{fill:#fff;text-anchor:middle;font-family:'Barlow Condensed',sans-serif;letter-spacing:.08em}" +
+    ".bodytx{fill:#fff;text-anchor:middle;font-family:'Inter',sans-serif;letter-spacing:.08em}" +
     ".bodysub{fill:#9fb6d1;text-anchor:middle}" +
     ".axis{fill:"+(dk?"#7e92aa":"#7a8aa0")+";text-anchor:middle;dominant-baseline:middle}";
   var st = document.createElementNS(SVGNS, "style");

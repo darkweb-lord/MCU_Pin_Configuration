@@ -96,7 +96,7 @@ Microchip PIC32 (32-Bit MCUs)
 | `M` | With CAN and crypto engine |
 | `064` | 64 pins |
 
-[Pin map for this part](<PIC32MZ/MZ-EC%20%20%26%20MZ-EF/PIC32MZ2048EFM064_PinMap.html>)
+[Pin map for this part](<pic32mz/pic32mz2048efm064-pinmap.html>)
 
 **PIC32MX795F512L**
 

@@ -1,0 +1,109 @@
+/* One look for the three existing pin maps. Loaded after each page's own <style>. */
+@import url("mcu-tokens.css");
+
+/* ---------- STM32 ---------- */
+html:root[data-page="stm32"]{
+  --ink:var(--mcu-inverse); --ink2:var(--mcu-inverse2); --chip:var(--mcu-inverse); --chipbd:var(--mcu-inverse2);
+  --acc:var(--mcu-accent); --accr:var(--mcu-accent-rgb); --onacc:var(--mcu-on-accent);
+  --bg:var(--mcu-bg); --panel:var(--mcu-panel); --panel2:var(--mcu-panel2); --head:var(--mcu-panel2);
+  --line:var(--mcu-line); --line2:var(--mcu-line); --steel:var(--mcu-muted);
+  --t1:var(--mcu-ink); --t2:var(--mcu-muted); --t3:var(--mcu-muted); --ok:var(--mcu-ok); --warn:var(--mcu-warn);
+  --sans:var(--mcu-font-ui); --cond:var(--mcu-font-ui); --mono:var(--mcu-font-mono);
+}
+html[data-page="stm32"] .topbar, html[data-page="stm32"] footer{background:var(--panel2);color:var(--t2);border-bottom:1px solid var(--line)}
+html[data-page="stm32"] .topbar b{color:var(--t1)}
+html[data-page="stm32"] .topbar .r a, html[data-page="stm32"] footer a{color:var(--acc);border-bottom-color:transparent}
+html[data-page="stm32"] .brand .mark, html[data-page="stm32"] .devtab.active, html[data-page="stm32"] .devtab.active small,
+html[data-page="stm32"] .splitmain, html[data-page="stm32"] .splitcaret{color:var(--onacc)}
+html[data-page="stm32"] .hero{background:var(--panel);color:var(--t1)}
+html[data-page="stm32"] .hero::after, html[data-page="stm32"] .hero .rule, html[data-page="stm32"] .hero p.lead, html[data-page="stm32"] .hero .eyebrow{display:none}
+html[data-page="stm32"] .hero .in{padding-top:14px;padding-bottom:10px}
+html[data-page="stm32"] .hero h1{font-size:24px;margin:0 0 8px}
+html[data-page="stm32"] .hero h1 em{color:var(--t2)}
+html[data-page="stm32"] .counts{display:flex;flex-wrap:wrap;gap:4px 28px;background:none;border:0;margin:0}
+html[data-page="stm32"] .count{background:none;border:0;padding:0}
+html[data-page="stm32"] .count .v{font-size:18px;color:var(--t1)}
+html[data-page="stm32"] .count .l{color:var(--t2);text-transform:none;letter-spacing:0}
+html[data-page="stm32"] .count .s{color:var(--t3)}
+html[data-page="stm32"] .fbtn.active, html[data-page="stm32"] .fbtn.active .cnt{color:#fff}
+html[data-page="stm32"] :is(.eyebrow,.brand .nm,.brand .nm span,.splitmain,.splitcaret,.themebtn,.devtab,.devtab small,.stab,.card .ch,.spec .k,.flabel,thead th,.kv dt,.pkg-btn .na){text-transform:none;letter-spacing:0}
+
+/* ---------- PIC32 ---------- */
+html[data-page="pic32"]{
+  --bg:var(--mcu-bg); --bg2:var(--mcu-panel); --bg3:var(--mcu-panel2); --card:var(--mcu-panel);
+  --border:var(--mcu-line); --border2:var(--mcu-line); --accent:var(--mcu-accent);
+  --txt:var(--mcu-ink); --txt2:var(--mcu-muted); --txt3:var(--mcu-muted);
+  --mono:var(--mcu-font-mono); --ui:var(--mcu-font-ui);
+}
+html[data-page="pic32"] .hero{background:var(--mcu-panel);padding-top:14px;padding-bottom:12px}
+html[data-page="pic32"] .hero::before{display:none}
+html[data-page="pic32"] .hero-title{background:none;-webkit-text-fill-color:currentColor;color:var(--mcu-ink);font-size:24px}
+html[data-page="pic32"] .hero-chips .chip{background:var(--mcu-panel2);border-color:var(--mcu-line);color:var(--mcu-muted)}
+html[data-page="pic32"] .stat{background:none;border:0;padding:0 14px 0 0}
+html[data-page="pic32"] .stat-v{font-size:18px;color:var(--mcu-ink)}
+html[data-page="pic32"] .nav-tab{font-family:var(--mcu-font-ui);font-size:14px}
+html[data-page="pic32"] .nav-tab:hover, html[data-page="pic32"] tbody tr:hover{background:var(--mcu-panel2)}
+html[data-page="pic32"] .nav-tab.active{background:none;color:var(--mcu-accent);border-bottom-color:var(--mcu-accent)}
+html[data-page="pic32"] .fbtn[data-f].on{background:var(--mcu-accent);color:var(--mcu-on-accent)!important}
+html[data-page="pic32"] tbody tr{border-bottom-color:var(--mcu-line)}
+html[data-page="pic32"] :is(.hero-eyebrow,.stat-l,.fl,thead th,.sel-grp-name){text-transform:none;letter-spacing:0}
+html[data-page="pic32"] :is(.pcard-item,.mcard-addr,.sel-row,.info){background:var(--mcu-panel2);border-color:var(--mcu-line)}
+html[data-page="pic32"] .warn{background:var(--mcu-warn-bg);border-color:var(--mcu-warn);color:var(--mcu-warn)}
+html[data-page="pic32"] .ok{color:var(--mcu-ok)}
+html[data-page="pic32"] .mcard-sz[class]{color:var(--mcu-ink)}
+html[data-page="pic32"] .xbtn.xl{background:var(--mcu-accent);color:var(--mcu-on-accent)}
+html[data-page="pic32"] .xbtn.csv{color:var(--mcu-ink)}
+html[data-page="pic32"] .xbtn.clr{color:var(--mcu-warn);border-color:var(--mcu-warn)}
+html[data-page="pic32"] .tag{color:hsl(var(--h,210) 60% var(--mcu-tag-text));background:hsl(var(--h,210) 75% var(--mcu-tag-bg));border:1px solid hsl(var(--h,210) 45% var(--mcu-tag-line))}
+.tCAN{--h:0}.tUART{--h:30}.tSPI{--h:272}.tI2C{--h:190}.tETH{--h:204}.tUSB{--h:170}.tADC{--h:90}.tGPIO{--h:218}.tPPS{--h:240}
+.tPWR{--h:220}.tOSC{--h:330}.tJTAG{--h:45}.tEXT{--h:155}.tICSP{--h:22}.tCOMP{--h:258}.tRTCC{--h:322}.t5V{--h:150}
+
+/* ---------- PIC24 ---------- */
+html[data-page="pic24"]{
+  --glass:var(--mcu-panel); --glass2:var(--mcu-panel2); --bd:var(--mcu-line);
+  --cy:var(--mcu-accent); --pu:var(--mcu-accent); --gr:var(--mcu-ok); --rd:var(--mcu-warn);
+  --t1:var(--mcu-ink); --t2:var(--mcu-muted); --t3:var(--mcu-muted); --mono:var(--mcu-font-mono);
+}
+html[data-page="pic24"] body{background:var(--mcu-bg);color:var(--mcu-ink);font-family:var(--mcu-font-ui)}
+html[data-page="pic24"] .hero{background:var(--mcu-panel);padding:14px 24px 12px;text-align:left;border-bottom:1px solid var(--mcu-line)}
+html[data-page="pic24"] .hero-in{margin:0;max-width:none}
+html[data-page="pic24"] .tagpill{background:var(--mcu-panel2);border-color:var(--mcu-line);color:var(--mcu-muted);animation:none}
+html[data-page="pic24"] h1.hero-title{background:none;-webkit-text-fill-color:currentColor;color:var(--mcu-ink);font-size:24px;margin:6px 0 2px}
+html[data-page="pic24"] .hero-sub{margin:0 0 8px}
+html[data-page="pic24"] .stats{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px 28px;margin:0}
+html[data-page="pic24"] .stat{background:none;border:0;box-shadow:none;padding:0;text-align:left;transform:none}
+html[data-page="pic24"] .stat-v{background:none;-webkit-text-fill-color:currentColor;color:var(--mcu-ink);font-size:18px}
+html[data-page="pic24"] .nav{background:var(--mcu-panel);justify-content:flex-start;gap:0;padding-top:0;padding-bottom:0;border-bottom:1px solid var(--mcu-line)}
+html[data-page="pic24"] .nav-tab{border:0;border-bottom:2px solid transparent;border-radius:0;font-size:14px;font-weight:600}
+html[data-page="pic24"] .nav-tab.active{background:none;box-shadow:none;color:var(--mcu-accent);border-bottom-color:var(--mcu-accent)}
+html[data-page="pic24"] .sh h2{background:none;-webkit-text-fill-color:currentColor;color:var(--mcu-ink)}
+html[data-page="pic24"] :is(.card,.tw,.side){background:var(--mcu-panel);border-color:var(--mcu-line);box-shadow:none}
+html[data-page="pic24"] :is(.info,.prev,.exp-btn){background:var(--mcu-panel2);border-color:var(--mcu-line);color:var(--mcu-ink);box-shadow:none}
+html[data-page="pic24"] .warn{background:var(--mcu-warn-bg);border-color:var(--mcu-warn);color:var(--mcu-warn)}
+html[data-page="pic24"] :is(.pkg-btn,.fbtn,.search,.btn){box-shadow:none}
+html[data-page="pic24"] .pkg-btn.active{background:var(--mcu-panel2);border-color:var(--mcu-accent);box-shadow:inset 0 0 0 1px var(--mcu-accent)}
+html[data-page="pic24"] .pkg-btn.active small{color:var(--mcu-accent)}
+html[data-page="pic24"] .fbtn.active, html[data-page="pic24"] .btn.cy{background:var(--mcu-accent);border-color:var(--mcu-accent);color:var(--mcu-on-accent)}
+html[data-page="pic24"] .fbtn.active .cnt{color:inherit}
+html[data-page="pic24"] .btn.rd{background:var(--mcu-warn-bg);border-color:var(--mcu-warn);color:var(--mcu-warn)}
+html[data-page="pic24"] thead th, html[data-page="pic24"] #pinTable thead th{background:var(--mcu-panel2);text-transform:none;letter-spacing:0}
+html[data-page="pic24"] tbody td{border-bottom-color:var(--mcu-line)}
+html[data-page="pic24"] :is(tbody tr:hover,tr.picked,.srow:hover){background:var(--mcu-panel2)}
+html[data-page="pic24"] tr.conflict td{background:var(--mcu-warn-bg)}
+html[data-page="pic24"] .srow .fn{background:var(--mcu-accent);color:var(--mcu-on-accent)}
+html[data-page="pic24"] select.fs, html[data-page="pic24"] select.fs option{background:var(--mcu-panel);color:var(--mcu-ink)}
+html[data-page="pic24"] .toast{background:var(--mcu-panel);color:var(--mcu-ok);border-color:var(--mcu-ok)}
+html[data-page="pic24"] .toast.err{color:var(--mcu-warn);border-color:var(--mcu-warn)}
+html[data-page="pic24"] :is(.stat-l,.flabel,.side-t,.tagpill){text-transform:none;letter-spacing:0}
+html[data-page="pic24"] .tag{color:hsl(var(--h,210) 60% var(--mcu-tag-text));background:hsl(var(--h,210) 75% var(--mcu-tag-bg));border-color:hsl(var(--h,210) 45% var(--mcu-tag-line))}
+.g-UART{--h:30}.g-SPI{--h:272}.g-I2C{--h:226}.g-ADC{--h:150}.g-GPIO{--h:218}.g-PWR{--h:345}.g-TIMER{--h:20}.g-IC{--h:48}
+.g-OC{--h:8}.g-CMP{--h:258}.g-OSC{--h:330}.g-INT{--h:172}.g-ICSP{--h:52}.g-OTHER{--h:210}
+
+/* ---------- contrast and alignment fixes ---------- */
+html[data-page="pic32"] .adc-ch{color:hsl(90 60% var(--mcu-tag-text));font-weight:600}
+html[data-page="stm32"] .fbtn.active{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+html[data-page="stm32"] .fbtn.active .cnt{color:inherit}
+html[data-page="pic24"] .hero{padding-left:40px;padding-right:40px}
+html[data-page="pic24"] .hero-in{max-width:1520px;margin:0 auto}
+html[data-page="pic24"] .nav{padding-left:max(24px,calc((100% - 1600px)/2 + 24px))}
+@media (max-width:600px){html[data-page="pic24"] .hero{padding-left:16px;padding-right:16px}}
