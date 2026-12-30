@@ -1,14 +1,101 @@
-/* Starting style for NEW pages: <link rel="stylesheet" href="../../assets/mcu-theme.css"> */
-@import url("mcu-tokens.css");
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--mcu-bg);color:var(--mcu-ink);font:14px/1.5 var(--mcu-font-ui)}
-h1{font-size:24px;font-weight:600;margin:0} h2{font-size:20px;font-weight:600;margin:0 0 4px}
-h3{font-size:13px;font-weight:600;color:var(--mcu-muted);margin:16px 0 6px}
-code,pre,.mono,.pn{font-family:var(--mcu-font-mono);font-size:13px}
-button,select,input{font:inherit;color:var(--mcu-ink);background:var(--mcu-panel);border:1px solid var(--mcu-line);border-radius:6px;padding:6px 10px}
-button{cursor:pointer} button[aria-pressed="true"]{background:var(--mcu-accent);border-color:var(--mcu-accent);color:var(--mcu-on-accent)}
-:focus-visible{outline:2px solid var(--mcu-accent);outline-offset:2px}
-table{width:100%;border-collapse:separate;border-spacing:0}
-th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--mcu-line)}
-thead th{font-size:13px;font-weight:600;color:var(--mcu-muted);background:var(--mcu-panel)}
-.card{background:var(--mcu-panel);border:1px solid var(--mcu-line);border-radius:8px;padding:16px}
+/* MCU pin tools: shared theme
+   Fonts: Inter for all text, JetBrains Mono for pin names, numbers and code.
+   Use: <link rel="stylesheet" href="../../assets/mcu-theme.css"> (adjust the path). */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap");
+
+:root {
+  /* Fonts */
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* Type scale (one set for every page) */
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 24px;
+
+  /* Colour: neutrals plus one accent */
+  --bg: #f5f4ef;
+  --panel: #ffffff;
+  --ink: #1c2321;
+  --muted: #5b6661;
+  --line: #d9d8cf;
+  --accent: #0d6b67;
+  --warn: #a2391c;
+  --warn-bg: #fbe9e3;
+
+  /* Shape and spacing */
+  --radius: 8px;
+  --space: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101412;
+    --panel: #171d1a;
+    --ink: #e6ebe8;
+    --muted: #9ba7a2;
+    --line: #2c3532;
+    --accent: #5cc2bb;
+    --warn: #f0907a;
+    --warn-bg: #3a211b;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+}
+
+h1 { font-size: var(--fs-xl); font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+h2 { font-size: var(--fs-lg); font-weight: 600; margin: 0 0 4px; }
+h3 { font-size: var(--fs-sm); font-weight: 600; color: var(--muted); margin: 16px 0 6px; }
+
+.sub, .muted { color: var(--muted); font-size: var(--fs-sm); }
+
+/* Pin names, numbers, code */
+code, kbd, pre, .mono, .pn {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+.num { font-variant-numeric: tabular-nums; }
+
+/* Controls */
+button, select, input {
+  font: inherit;
+  font-size: var(--fs-base);
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+button { cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Tables */
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--fs-base); }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+thead th { color: var(--muted); font-size: var(--fs-sm); font-weight: 600; background: var(--panel); }
+
+/* Status */
+.warn { color: var(--warn); }
+.warn-row > * { background: var(--warn-bg); }
+
+/* Layout helpers */
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+}

@@ -1,30 +1,34 @@
-/* Shared fonts and colours for every MCU page. Change values here only. */
+/* Shared palette and fonts. Change colours here only.
+   Values for light are the STM32 reference page; dark is its dark theme. */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap");
 :root{
   color-scheme:light;
   --mcu-font-ui:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mcu-font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-  --mcu-bg:#f5f4ef; --mcu-panel:#ffffff; --mcu-panel2:#f1f2ee; --mcu-line:#d9d8cf;
-  --mcu-ink:#1c2321; --mcu-muted:#55615c; --mcu-inverse:#1c2321; --mcu-inverse2:#2b3633;
-  --mcu-accent:#0d6b67; --mcu-accent-rgb:13,107,103; --mcu-on-accent:#ffffff;
-  --mcu-warn:#a2391c; --mcu-warn-bg:#fbe9e3; --mcu-ok:#17794a;
-  --mcu-tag-text:28%; --mcu-tag-bg:94%; --mcu-tag-line:74%;
+  --mcu-ink:#10233c; --mcu-ink2:#1c3557;
+  --mcu-acc:#c8102e; --mcu-accr:200,16,46; --mcu-on-acc:#ffffff;
+  --mcu-steel:#5a6b80; --mcu-line:#d7dee8; --mcu-line2:#e8edf3;
+  --mcu-bg:#f4f6f9; --mcu-panel:#ffffff; --mcu-panel2:#f8fafc; --mcu-head:#eef2f7;
+  --mcu-t1:#10233c; --mcu-t2:#44566e; --mcu-t3:#7a8aa0;
+  --mcu-ok:#17794a; --mcu-warn:#9a5b00; --mcu-warn-bg:#fdf1e4;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --mcu-bg:#101412; --mcu-panel:#171d1a; --mcu-panel2:#1f2723; --mcu-line:#2c3532;
-    --mcu-ink:#e6ebe8; --mcu-muted:#9ba7a2; --mcu-inverse:#0b0f0e; --mcu-inverse2:#1f2723;
-    --mcu-accent:#5cc2bb; --mcu-accent-rgb:92,194,187; --mcu-on-accent:#06201e;
-    --mcu-warn:#f0907a; --mcu-warn-bg:#3a211b; --mcu-ok:#5fd39b;
-    --mcu-tag-text:84%; --mcu-tag-bg:18%; --mcu-tag-line:32%;
+    --mcu-ink:#0a1626; --mcu-ink2:#13263f;
+    --mcu-acc:#ff4d5e; --mcu-accr:255,77,94; --mcu-on-acc:#160508;
+    --mcu-steel:#8fa2ba; --mcu-line:#22344c; --mcu-line2:#1a2a3e;
+    --mcu-bg:#0a1424; --mcu-panel:#101e31; --mcu-panel2:#0d1a2b; --mcu-head:#16293f;
+    --mcu-t1:#eaf1fa; --mcu-t2:#b3c3d6; --mcu-t3:#7e92aa;
+    --mcu-ok:#4ad295; --mcu-warn:#ffb454; --mcu-warn-bg:#3a211b;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --mcu-bg:#101412; --mcu-panel:#171d1a; --mcu-panel2:#1f2723; --mcu-line:#2c3532;
-  --mcu-ink:#e6ebe8; --mcu-muted:#9ba7a2; --mcu-inverse:#0b0f0e; --mcu-inverse2:#1f2723;
-  --mcu-accent:#5cc2bb; --mcu-accent-rgb:92,194,187; --mcu-on-accent:#06201e;
-  --mcu-warn:#f0907a; --mcu-warn-bg:#3a211b; --mcu-ok:#5fd39b;
-  --mcu-tag-text:84%; --mcu-tag-bg:18%; --mcu-tag-line:32%;
+  --mcu-ink:#0a1626; --mcu-ink2:#13263f;
+  --mcu-acc:#ff4d5e; --mcu-accr:255,77,94; --mcu-on-acc:#160508;
+  --mcu-steel:#8fa2ba; --mcu-line:#22344c; --mcu-line2:#1a2a3e;
+  --mcu-bg:#0a1424; --mcu-panel:#101e31; --mcu-panel2:#0d1a2b; --mcu-head:#16293f;
+  --mcu-t1:#eaf1fa; --mcu-t2:#b3c3d6; --mcu-t3:#7e92aa;
+  --mcu-ok:#4ad295; --mcu-warn:#ffb454; --mcu-warn-bg:#3a211b;
 }
